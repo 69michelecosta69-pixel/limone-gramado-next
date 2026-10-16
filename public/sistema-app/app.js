@@ -2758,12 +2758,12 @@ function recipeProfile(product) {
     name: "Limoncello",
     inputLabel: "Álcool de cereais (L)",
     volume: 3.2,
-    note: "Água calculada considerando cerca de 0,6 L de volume por kg de açúcar dissolvido. Dissolver o açúcar, deixar esfriar e completar com água somente até atingir o volume final de 16 L para cada 5 L de álcool.",
+    note: "Receita clássica equilibrada LIMONE GRAMADO. Água calculada considerando cerca de 0,6 L de volume por kg de açúcar dissolvido. Dissolver o açúcar, deixar esfriar e completar com água somente até atingir o volume final de 16 L para cada 5 L de álcool.",
     ingredients: (alcohol) => [
       { name: "Álcool de cereais", amount: `${roundStock(alcohol)} L` },
       { name: "Cascas de limão siciliano", amount: `${roundStock(alcohol * 80)} g` },
-      { name: "Açúcar", amount: `${roundStock(alcohol * 0.9)} kg` },
-      { name: "Água filtrada estimada", amount: `${roundStock(estimatedRecipeWater(alcohol, 3.2, 0.9))} L` }
+      { name: "Açúcar", amount: `${roundStock(alcohol * 0.8)} kg` },
+      { name: "Água filtrada estimada", amount: `${roundStock(estimatedRecipeWater(alcohol, 3.2, 0.8))} L` }
     ]
   };
 }
