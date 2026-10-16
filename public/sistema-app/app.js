@@ -2682,6 +2682,13 @@ function renderCalculators() {
   return section;
 }
 
+function estimatedRecipeWater(alcohol, finalVolumeFactor, sugarKgPerAlcoholLiter) {
+  const finalLiters = alcohol * finalVolumeFactor;
+  const sugarKg = alcohol * sugarKgPerAlcoholLiter;
+  const estimatedDissolvedSugarVolume = sugarKg * 0.6;
+  return Math.max(0, finalLiters - alcohol - estimatedDissolvedSugarVolume);
+}
+
 function recipeProfile(product) {
   if (product === "maca-canela") {
     return {
@@ -2716,12 +2723,12 @@ function recipeProfile(product) {
       name: "Arancello",
       inputLabel: "Álcool de cereais (L)",
       volume: 3.08,
-      note: "Base inicial para teste com laranja. Ajustar doçura e aroma depois do lote piloto.",
+      note: "Água calculada considerando cerca de 0,6 L de volume por kg de açúcar dissolvido. Dissolver o açúcar, deixar esfriar e completar com água somente até atingir o volume final de 15,4 L para cada 5 L de álcool.",
       ingredients: (alcohol) => [
         { name: "Álcool de cereais", amount: `${roundStock(alcohol)} L` },
         { name: "Cascas de laranja", amount: `${roundStock(alcohol * 90)} g` },
         { name: "Açúcar", amount: `${roundStock(alcohol * 0.72)} kg` },
-        { name: "Água filtrada", amount: `${roundStock(alcohol * 1.78)} L` }
+        { name: "Água filtrada estimada", amount: `${roundStock(estimatedRecipeWater(alcohol, 3.08, 0.72))} L` }
       ]
     };
   }
@@ -2751,12 +2758,12 @@ function recipeProfile(product) {
     name: "Limoncello",
     inputLabel: "Álcool de cereais (L)",
     volume: 3.2,
-    note: "Base padrão para Limoncello clássico. Ajustar depois dos testes reais.",
+    note: "Água calculada considerando cerca de 0,6 L de volume por kg de açúcar dissolvido. Dissolver o açúcar, deixar esfriar e completar com água somente até atingir o volume final de 16 L para cada 5 L de álcool.",
     ingredients: (alcohol) => [
       { name: "Álcool de cereais", amount: `${roundStock(alcohol)} L` },
       { name: "Cascas de limão siciliano", amount: `${roundStock(alcohol * 80)} g` },
       { name: "Açúcar", amount: `${roundStock(alcohol * 0.9)} kg` },
-      { name: "Água filtrada", amount: `${roundStock(alcohol * 1.19)} L` }
+      { name: "Água filtrada estimada", amount: `${roundStock(estimatedRecipeWater(alcohol, 3.2, 0.9))} L` }
     ]
   };
 }
@@ -3854,6 +3861,8 @@ function recipeShareText(profile, alcohol, finalLiters, ingredients) {
     "",
     "Ingredientes:",
     ...ingredients.map((item) => `- ${item.name}: ${item.amount}`),
+    "",
+    "Importante: dissolver o açúcar, deixar a mistura esfriar completamente e adicionar a água aos poucos. No final, medir e completar somente até o volume total indicado acima.",
     "",
     profile.note,
     ...(profile.steps ? ["", "Modo de preparo:", ...profile.steps.map((step, index) => `${index + 1}. ${step}`)] : []),
