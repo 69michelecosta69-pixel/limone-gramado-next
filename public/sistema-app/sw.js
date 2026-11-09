@@ -1,4 +1,4 @@
-const CACHE_NAME = "limone-gramado-v58-maca-canela-integrada";
+const CACHE_NAME = "limone-gramado-v59-apfelkorn-anis";
 const ASSETS = [
   "./",
   "./index.html",

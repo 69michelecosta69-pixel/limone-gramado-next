@@ -2,7 +2,7 @@ const STORAGE_KEY = "limone-gramado-v1";
 const SESSION_KEY = "limone-gramado-session";
 const API_BASE = "";
 const OFFLINE_ONLY = false;
-const APP_VERSION = "1.0.40-maca-canela-integrada";
+const APP_VERSION = "1.0.41-apfelkorn-anis";
 const AUTO_REFRESH_MS = 10000;
 const PROGRAM_UPDATE_CHECK_MS = 1000 * 60 * 15;
 const DASHBOARD_KEYS = ["bottles", "sales", "revenue", "stockAlerts"];
@@ -150,8 +150,8 @@ const initialData = {
     }
   ],
   products: [
-{"id":"maca-canela-275","name":"Maçã com Canela 275 ml","category":"Maçã com Canela","size":"275 ml","price":0,"unitCost":0,"notes":"LOTE DE TESTE sem anis. Preço e custo ainda não definidos (zero é marcador, não preço grátis). Validar teor alcoólico e validade antes da venda."},
-{"id":"maca-canela-500","name":"Maçã com Canela 500 ml","category":"Maçã com Canela","size":"500 ml","price":0,"unitCost":0,"notes":"LOTE DE TESTE sem anis. Preço e custo ainda não definidos (zero é marcador, não preço grátis). Validar teor alcoólico e validade antes da venda."},
+{"id":"maca-canela-275","name":"Maçã com Canela 275 ml","category":"Maçã com Canela","size":"275 ml","price":0,"unitCost":0,"notes":"LOTE DE TESTE Apfelkorn com canela e anis-estrelado. Preço e custo ainda não definidos (zero é marcador, não preço grátis). Validar teor alcoólico e validade antes da venda."},
+{"id":"maca-canela-500","name":"Maçã com Canela 500 ml","category":"Maçã com Canela","size":"500 ml","price":0,"unitCost":0,"notes":"LOTE DE TESTE Apfelkorn com canela e anis-estrelado. Preço e custo ainda não definidos (zero é marcador, não preço grátis). Validar teor alcoólico e validade antes da venda."},
     {
       id: crypto.randomUUID(),
       name: "Limoncello 275 ml",
@@ -295,7 +295,7 @@ const initialData = {
     }
   ],
   recipes: [
-{"id":"maca-canela-base-600ml","name":"Maçã com Canela — sem anis (teste)","product":"Maçã com Canela","alcohol":0.6,"peel":0,"sugar":0.3,"water":0,"bottles275":8,"bottles500":4,"notes":"TESTE sem anis: 0,6 L álcool alimentício 96% vol., 1,5 L suco de maçã, 0,3 kg açúcar, 3 paus de canela, 2 favas de baunilha, 3 cravos. Aquecer só suco, açúcar e especiarias por 10–15 min; esfriar completamente, coar e só depois adicionar álcool longe de calor/chamas. Repousar cerca de 4 semanas. Volume estimado 2,3 L, cerca de 25% vol. não medidos. Validar teor e validade antes de vender. Fonte adaptada: https://www.boente-shop.de/blogs/ratgeber/bratapfellikoer-selber-machen"},
+{"id":"maca-canela-base-600ml","name":"Apfelkorn — Maçã com Canela e Anis-Estrelado (teste)","product":"Maçã com Canela","alcohol":1,"peel":0,"sugar":0.35,"water":0,"bottles275":13,"bottles500":7,"notes":"TESTE com 1 L de álcool de cereais alimentício a 96% vol., 2,5 L de suco de maçã, 350 g de açúcar, 5 paus de canela, 3 anis-estrelados inteiros, 5 cravos e 10 ml de essência de baunilha. Aquecer somente suco, açúcar e especiarias por 10–15 min; coar, esfriar completamente e só então adicionar o álcool e a baunilha longe de calor/chamas. Não adicionar água. Repousar cerca de 4 semanas. Volume estimado 3,71 L e cerca de 26% vol., não medidos. Validar teor e validade antes de vender. Fonte adaptada: https://www.boente-shop.de/blogs/ratgeber/bratapfellikoer-selber-machen"},
     {
       id: crypto.randomUUID(),
       name: "Limoncello clássico",
@@ -775,13 +775,19 @@ function ensureCollections() {
 function ensureDefaultCatalogItems() {
   const requiredProducts = initialData.products.filter((product) => ["Creme Irlandesa 275 ml", "Creme Irlandesa 500 ml", "Maçã com Canela 275 ml", "Maçã com Canela 500 ml"].includes(product.name));
   requiredProducts.forEach((product) => {
-    if (!state.products.some((entry) => normalizeStockName(entry.name) === normalizeStockName(product.name))) {
+    const existing = state.products.find((entry) => entry.id === product.id);
+    if (existing && product.id.startsWith("maca-canela-")) {
+      Object.assign(existing, structuredClone(product));
+    } else if (!state.products.some((entry) => normalizeStockName(entry.name) === normalizeStockName(product.name))) {
       state.products.push(structuredClone(product));
     }
   });
   const requiredRecipes = initialData.recipes.filter((recipe) => ["Creme Irlandesa", "Maçã com Canela"].includes(recipe.product));
   requiredRecipes.forEach((recipe) => {
-    if (!state.recipes.some((entry) => normalizeStockName(entry.name) === normalizeStockName(recipe.name))) {
+    const existing = state.recipes.find((entry) => entry.id === recipe.id);
+    if (existing && recipe.id === "maca-canela-base-600ml") {
+      Object.assign(existing, structuredClone(recipe));
+    } else if (!state.recipes.some((entry) => normalizeStockName(entry.name) === normalizeStockName(recipe.name))) {
       state.recipes.push(structuredClone(recipe));
     }
   });
@@ -1428,7 +1434,7 @@ function renderHomeWorkflow() {
       <button class="workflow-step" type="button" data-more="calculator">
         <strong>1</strong>
         <span>Calcular receita</span>
-        <small>Limoncello, Arancello, Creme ou Maçã com Canela (teste).</small>
+        <small>Limoncello, Arancello, Creme ou Apfelkorn (teste).</small>
       </button>
       <button class="workflow-step" type="button" data-screen="production">
         <strong>2</strong>
@@ -1476,7 +1482,7 @@ function renderHomeRecipeStarter() {
           <option value="limoncello">Limoncello</option>
           <option value="arancello">Arancello</option>
           <option value="creme-irlandesa">Creme Irlandesa tipo Baileys</option>
-          <option value="maca-canela">Maçã com Canela — sem anis (teste)</option>
+          <option value="maca-canela">Apfelkorn — Maçã com Canela e Anis (teste)</option>
         </select>
       </div>
       <div class="field">
@@ -1538,7 +1544,7 @@ function renderHomeRecipeStarter() {
   };
   section.querySelector("#home-run-recipe-calc").addEventListener("click", run);
   productInput.addEventListener("change", () => {
-    if (productInput.value === "maca-canela") alcoholInput.value = "0,6";
+    if (productInput.value === "maca-canela") alcoholInput.value = "1";
     run();
   });
   alcoholInput.addEventListener("input", run);
@@ -2337,15 +2343,16 @@ function readinessMaterials(product, size, recipe, recipeFactor) {
     readinessMaterial("Tampas", "un", 1)
   ];
   if (product === "Maçã com Canela") {
-    const factor = (size === "500 ml" ? 0.5 : 0.275) / 2.3;
+    const factor = (size === "500 ml" ? 0.5 : 0.275) / 3.71;
     return [
       ...base,
-      readinessMaterial("Álcool de cereais", "L", 0.6 * factor),
-      readinessMaterial("Suco de maçã", "L", 1.5 * factor),
-      readinessMaterial("Açúcar", "kg", 0.3 * factor),
-      readinessMaterial("Canela em pau", "un", 3 * factor),
-      readinessMaterial("Baunilha em fava", "un", 2 * factor),
-      readinessMaterial("Cravo-da-índia", "un", 3 * factor)
+      readinessMaterial("Álcool de cereais", "L", 1 * factor),
+      readinessMaterial("Suco de maçã", "L", 2.5 * factor),
+      readinessMaterial("Açúcar", "kg", 0.35 * factor),
+      readinessMaterial("Canela em pau", "un", 5 * factor),
+      readinessMaterial("Anis-estrelado inteiro", "un", 3 * factor),
+      readinessMaterial("Cravo-da-índia", "un", 5 * factor),
+      readinessMaterial("Essência de baunilha", "ml", 10 * factor)
     ];
   }
   if (product === "Creme Irlandesa") {
@@ -2411,7 +2418,7 @@ function renderFinance() {
   const finance = calculateFinance();
   const section = element("section", "section", `
     <h2>Financeiro</h2>
-    <p class="meta">Maçã com Canela é um teste. Enquanto o custo unitário não estiver cadastrado em Produtos, os lucros que incluam essa variedade são provisórios e não descontam esse custo.</p>
+    <p class="meta">Apfelkorn (Maçã com Canela) é um teste. Enquanto o custo unitário não estiver cadastrado em Produtos, os lucros que incluam essa variedade são provisórios e não descontam esse custo.</p>
     <p class="status-note">Controle interno para decisão. Não substitui contabilidade, impostos ou conferência com o Contador no Brasil.</p>
     <div class="report-grid">
       ${reportTile("Receita", formatBRL(finance.revenue))}
@@ -2607,7 +2614,7 @@ function renderRecipes() {
 function renderCalculators() {
   const section = element("section", "form-card", `
     <h2>Calculadora de receitas</h2>
-    <p class="meta">Calcula Limoncello, Arancello, Creme Irlandesa e Maçã com Canela sem anis (teste), com estimativa de garrafas de 275 ml e 500 ml.</p>
+    <p class="meta">Calcula Limoncello, Arancello, Creme Irlandesa e Apfelkorn com maçã, canela e anis-estrelado (teste), com estimativa de garrafas de 275 ml e 500 ml.</p>
     <div class="form-grid">
       <div class="field">
         <label for="calc-product">Produto</label>
@@ -2615,7 +2622,7 @@ function renderCalculators() {
           <option value="limoncello">Limoncello</option>
           <option value="arancello">Arancello</option>
           <option value="creme-irlandesa">Creme Irlandesa tipo Baileys</option>
-          <option value="maca-canela">Maçã com Canela — sem anis (teste)</option>
+          <option value="maca-canela">Apfelkorn — Maçã com Canela e Anis (teste)</option>
         </select>
       </div>
       <div class="field">
@@ -2673,7 +2680,7 @@ function renderCalculators() {
     result.querySelector("[data-production-size='500 ml']")?.addEventListener("click", () => prepareProductionFromRecipe(profile, finalLiters, ingredients, "500 ml"));
   };
   productInput.addEventListener("change", () => {
-    if (productInput.value === "maca-canela") section.querySelector("#calc-alcohol").value = "0,6";
+    if (productInput.value === "maca-canela") section.querySelector("#calc-alcohol").value = "1";
     run();
   });
   section.querySelector("#calc-alcohol").addEventListener("input", run);
@@ -2692,28 +2699,32 @@ function estimatedRecipeWater(alcohol, finalVolumeFactor, sugarKgPerAlcoholLiter
 function recipeProfile(product) {
   if (product === "maca-canela") {
     return {
-      name: "Maçã com Canela — sem anis (teste)",
+      name: "Apfelkorn — Maçã com Canela e Anis-Estrelado (teste)",
       product: "Maçã com Canela",
       inputLabel: "Álcool de cereais alimentício 96% vol. (L)",
-      volume: 2.3 / 0.6,
-      note: "LOTE DE TESTE, não validado para venda. Base: 0,6 L de álcool de cereais alimentício a 96% vol.; não usar estas quantidades com outra graduação. Sem anis-estrelado e sem água adicional. Rendimento e garrafas estimados, sujeitos à evaporação e filtração; medir o volume real antes de envasar. Cerca de 25% vol. é apenas estimativa, não medição. Validar teor alcoólico e validade antes de vender. Frações de especiarias são proporcionais; registrar os pesos usados para repetir o teste.",
+      volume: 3.71,
+      note: "LOTE DE TESTE, não validado para venda. Base: 1 L de álcool de cereais alimentício a 96% vol.; não usar estas quantidades com outra graduação. Receita com 350 g de açúcar, 3 anis-estrelados inteiros e sem água adicional. Rendimento e garrafas são estimados e sujeitos à evaporação e filtração; medir o volume real antes de envasar. Cerca de 26% vol. é apenas estimativa, não medição. Validar teor alcoólico e validade antes de vender. Ao aumentar ou reduzir a receita, registrar as quantidades realmente usadas.",
+      shareImportant: "Não adicionar água. Dissolver o açúcar no suco de maçã durante o cozimento, coar as especiarias e deixar o líquido esfriar completamente. Somente depois acrescentar o álcool e a essência de baunilha. No final, medir e registrar o volume real antes de envasar.",
       steps: [
-        "Abrir as favas de baunilha e retirar as sementes.",
-        "Misturar suco de maçã, açúcar, canela, cravos, sementes e favas. Ferver suavemente por 10–15 minutos. O álcool NÃO vai ao fogo.",
-        "Deixar esfriar completamente até a temperatura ambiente e coar as especiarias.",
-        "Só então misturar o álcool, longe de calor, faíscas e chamas. Usar exclusivamente álcool próprio para bebidas, não desnaturado.",
-        "Envasar em garrafas limpas, fechar e identificar a data do teste. Guardar em local fresco e escuro e degustar após cerca de quatro semanas. Registrar o volume final real."
+        "Colocar em uma panela grande o suco de maçã, o açúcar, os paus de canela, os 3 anis-estrelados inteiros e os cravos-da-índia. Aquecer em fogo médio e mexer até o açúcar dissolver completamente.",
+        "Quando começar a ferver, abaixar o fogo e cozinhar suavemente por 10–15 minutos. Não deixar ferver com muita força. O álcool NÃO vai ao fogo.",
+        "Desligar o fogo, coar e retirar completamente a canela, o anis-estrelado e os cravos. Deixar o líquido esfriar completamente até a temperatura ambiente.",
+        "Somente quando estiver completamente frio, adicionar o álcool e 10 ml de essência de baunilha por litro de álcool, longe de calor, faíscas e chamas. Usar exclusivamente álcool próprio para bebidas, não desnaturado.",
+        "Misturar bem e provar uma pequena quantidade. Se o sabor de baunilha estiver fraco, acrescentar mais essência aos poucos, sem ultrapassar 15 ml por litro de álcool.",
+        "Medir o volume final real, envasar em garrafas limpas, fechar e identificar a data do teste. Não deixar as especiarias dentro das garrafas.",
+        "Guardar em local fresco, seco e escuro. Deixar descansar aproximadamente quatro semanas antes de consumir."
       ],
-      source: "Adaptação sem anis: https://www.boente-shop.de/blogs/ratgeber/bratapfellikoer-selber-machen",
+      source: "Adaptação com anis-estrelado: https://www.boente-shop.de/blogs/ratgeber/bratapfellikoer-selber-machen",
       ingredients: (alcohol) => {
-        const factor = alcohol / 0.6;
+        const factor = alcohol;
         return [
           { name: "Álcool de cereais alimentício 96% vol.", amount: `${roundStock(alcohol)} L` },
-          { name: "Suco de maçã", amount: `${roundStock(1.5 * factor)} L` },
-          { name: "Açúcar", amount: `${roundStock(0.3 * factor)} kg` },
-          { name: "Canela em pau", amount: `${roundStock(3 * factor)} unidades` },
-          { name: "Baunilha em fava", amount: `${roundStock(2 * factor)} unidades` },
-          { name: "Cravo-da-índia", amount: `${roundStock(3 * factor)} unidades` }
+          { name: "Suco de maçã", amount: `${roundStock(2.5 * factor)} L` },
+          { name: "Açúcar", amount: `${roundStock(350 * factor)} g` },
+          { name: "Canela em pau", amount: `${roundStock(5 * factor)} unidades` },
+          { name: "Anis-estrelado inteiro", amount: `${roundStock(3 * factor)} unidades` },
+          { name: "Cravo-da-índia", amount: `${roundStock(5 * factor)} unidades` },
+          { name: "Essência de baunilha", amount: `${roundStock(10 * factor)} ml (máximo ${roundStock(15 * factor)} ml)` }
         ];
       }
     };
@@ -2810,7 +2821,7 @@ function renderCostCalculator() {
           <select id="price-product">
             <option value="limoncello">Limoncello</option>
             <option value="arancello">Arancello</option>
-            <option value="maca-canela">Maçã com Canela — sem anis (teste, preço a definir)</option>
+            <option value="maca-canela">Apfelkorn — Maçã com Canela e Anis (teste, preço a definir)</option>
           </select>
         </div>
         <div class="field">
@@ -3028,7 +3039,7 @@ function renderCostCalculator() {
     if (sugar <= 0) pending.push("açúcar");
     if (fruit <= 0) pending.push(productInput.value === "maca-canela" ? "suco de maçã" : "limões/laranjas");
     if (productInput.value === "maca-canela") {
-      if (otherBatch <= 0) pending.push("canela, baunilha e cravo em outros custos do lote");
+      if (otherBatch <= 0) pending.push("canela, anis-estrelado, baunilha e cravo em outros custos do lote");
       if (salePrice <= 0) pending.push("preço de venda (ainda não definido)");
       pending.push("validação do lote de teste: graduação 96% vol., volume real, teor final, validade e custo dos novos rótulos");
     } else if (water <= 0) pending.push("água");
@@ -3862,7 +3873,7 @@ function recipeShareText(profile, alcohol, finalLiters, ingredients) {
     "Ingredientes:",
     ...ingredients.map((item) => `- ${item.name}: ${item.amount}`),
     "",
-    "Importante: dissolver o açúcar, deixar a mistura esfriar completamente e adicionar a água aos poucos. No final, medir e completar somente até o volume total indicado acima.",
+    `Importante: ${profile.shareImportant || "Dissolver o açúcar, deixar a mistura esfriar completamente e adicionar a água aos poucos. No final, medir e completar somente até o volume total indicado acima."}`,
     "",
     profile.note,
     ...(profile.steps ? ["", "Modo de preparo:", ...profile.steps.map((step, index) => `${index + 1}. ${step}`)] : []),

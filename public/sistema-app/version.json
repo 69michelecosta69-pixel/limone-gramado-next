@@ -1,5 +1,5 @@
 {
-  "version": "1.0.40-maca-canela-integrada",
-  "date": "2026-09-04",
-  "notes": "Integra Maçã com Canela sem anis em produção, produtos, estoque, vendas, receitas, planejamento e custos. Preço e custo pendentes, sem usar valores de Limoncello. Mantém dados existentes."
+  "version": "1.0.41-apfelkorn-anis",
+  "date": "2026-11-09",
+  "notes": "Atualiza a receita de Apfelkorn para 1 L de álcool 96% vol., 2,5 L de suco de maçã, 350 g de açúcar, 5 paus de canela, 3 anis-estrelados inteiros, 5 cravos e 10 ml de essência de baunilha. Inclui o preparo completo, sem água adicional, e mantém os dados existentes."
 }
