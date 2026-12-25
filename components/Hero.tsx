@@ -75,8 +75,8 @@ export default function Hero() {
             </span>
           </div>
           <Image
-            src="/assets/hero-limoncello-wm.jpg"
-            alt="Limoncello artesanal Limone Gramado"
+            src="/assets/limoncello-500ml-catalogo.png"
+            alt="Limoncello artesanal Limone Gramado de 500 ml"
             width={1024}
             height={1536}
             priority
@@ -84,7 +84,7 @@ export default function Hero() {
             className="h-[320px] w-full rounded-xl bg-[#0f1628] object-contain sm:h-[420px] md:h-[560px]"
           />
           <figcaption className="px-2 pb-1 pt-3 text-center text-xs font-semibold uppercase tracking-[0.1em] text-[var(--muted)]">
-            Limoncello artesanal LIMONE GRAMADO · 275 ml · 30% vol
+            Limoncello artesanal LIMONE GRAMADO · 500 ml · 30% vol
           </figcaption>
         </figure>
       </div>

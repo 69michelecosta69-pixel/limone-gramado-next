@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 const tips = [
-  "Sirva o limoncello bem gelado",
+  "Sirva os licores Limone bem gelados",
   "Em um pequeno copo, após a refeição",
   "Ideal entre -8°C e -4°C",
   "Também pode ser base para drinks leves",
@@ -15,7 +15,7 @@ export default function HowToServeSection() {
           <p className="eyebrow">Como servir</p>
           <h2 className="mb-4 font-[var(--font-heading)] text-4xl font-semibold md:text-6xl">Como servir</h2>
           <p className="mb-6 max-w-2xl text-[var(--muted)]">
-            Sirva o Limoncello bem gelado, em um pequeno copo, após a refeição.
+            Sirva os licores Limone bem gelados, em um pequeno copo, após a refeição.
           </p>
           <ul className="grid gap-3 text-[var(--muted)] sm:grid-cols-2">
             {tips.map((tip) => (

@@ -11,11 +11,15 @@ const tastingLocationAddresses = tastingLocations
 const faqs = [
   {
     question: "Qual o teor alcoólico?",
-    answer: "Aproximadamente 30% vol.",
+    answer: "Limoncello, Arancello e Mandarincello têm 30% vol. Maçã com Canela tem 25% vol.",
   },
   {
     question: "Como conservar?",
     answer: "Recomendamos manter refrigerado ou no freezer para servir bem gelado.",
+  },
+  {
+    question: "Qual é o tamanho das garrafas?",
+    answer: "Todos os licores Limone Gramado são apresentados exclusivamente em garrafas de 500 ml.",
   },
   {
     question: "Já está à venda?",

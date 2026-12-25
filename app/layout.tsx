@@ -59,20 +59,20 @@ export const metadata: Metadata = {
     siteName: "Limone Gramado",
     images: [
       {
-        url: "/assets/og-limone-1200x630-wm.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Limoncello artesanal Limone Gramado",
+        url: "/assets/limoncello-500ml-catalogo.png",
+        width: 1024,
+        height: 1536,
+        alt: "Limoncello artesanal Limone Gramado de 500 ml",
       },
     ],
     locale: "pt_BR",
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: seoTitle,
     description: seoDescription,
-    images: ["/assets/og-limone-1200x630-wm.jpg"],
+    images: ["/assets/limoncello-500ml-catalogo.png"],
   },
 };
 
